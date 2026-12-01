@@ -1,0 +1,12 @@
+[project]
+name = "qc-ku-backend"
+version = "0.1.0"
+description = "Minimal FastAPI service for the Kurdish quantum computing course"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]>=0.115",
+    "pydantic>=2.9",
+]
+
+[tool.poetry]
+package-mode = false

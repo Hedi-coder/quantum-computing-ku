@@ -1,17 +1,19 @@
-# Quantum, from the machine up — website source
+# Quantum, from the machine up
 
-Plain HTML + JavaScript, no build step. Open `index.html` through any static web server (it uses ES modules, so double-clicking the file won't work; `python3 -m http.server` in this folder is enough).
+A hands-on quantum computing course in Kurdish (Sorani): six lessons, each with a live 3D lab and a quiz.
 
-## Translating to Sorani
-1. Copy `strings.en.js` to `strings.ckb.js` and translate every text value. Keep the keys and the quiz answer numbers.
-2. In the new file set `lang: 'ckb'` and `dir: 'rtl'`. The layout flips to right-to-left and switches to the Vazirmatn font.
-3. In `app.js`, change the import on line 2 to `./strings.ckb.js`.
+## Run the course site
 
-## Files
-- `strings.en.js` — every word on the site
-- `app.js` — pages, routing, the ten lessons
-- `sim.js` — the 1–2 qubit simulator (state vectors, gates, measurement)
-- `machine.js` — the 3D dilution refrigerator and chip
-- `heroes.js` — Bloch sphere and amplitude bars
-- `core.js` — renderer, camera, lighting
-- `vendor/` — three.js r170 (MIT licence)
+Plain HTML + JavaScript, no build step. Serve this folder with any static server (it uses ES modules, so double-clicking `index.html` won't work):
+
+```
+python3 -m http.server
+```
+
+## Repo layout
+
+- `index.html`, `app.js`, `sim.js`, `machine.js`, `heroes.js`, `core.js`, `strings.*.js`: the course site
+- `vendor/`: three.js r170 (MIT licence)
+- `backend/`: minimal FastAPI service (Poetry)
+- `frontend/`: minimal React + TypeScript + zod app (bun)
+- `docs/`: architecture, setup and translation notes. Start with [docs/README.md](docs/README.md).
